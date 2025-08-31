@@ -1,0 +1,95 @@
+/* Custom CSS for the piano keys layout */
+body {
+  background-image: url('./background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.piano {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 10vh;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  border-radius: 1rem;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.key {
+  position: relative;
+  background: #f7fafc;
+  border: 1px solid #000;
+  border-radius: 0 0 0.5rem 0.5rem;
+  width: 4rem;
+  height: 16rem;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1rem;
+  transition: all 0.1s ease;
+  z-index: 1;
+}
+
+.key-note {
+  font-size: 1.25rem;
+  color: #1a202c;
+  font-weight: bold;
+}
+
+.key.black {
+  background: #000;
+  width: 2.5rem;
+  height: 10rem;
+  margin: 0 -1.25rem;
+  z-index: 2;
+  border: 1px solid #1a202c;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.75);
+}
+
+.key.black .key-note {
+  color: #cbd5e0;
+  font-size: 1rem;
+}
+
+.key.playing-white {
+  transform: scale(0.98);
+  background: #353123;
+  box-shadow: 0 0 1rem #ffc600;
+}
+
+.key.playing-black {
+  transform: scale(0.98);
+  background: #4a5568;
+  box-shadow: 0 0 1rem #4a5568;
+}
+
+h1, p {
+  text-align: center;
+  color: white;
+  text-shadow: 2px 2px 4px #000000;
+  margin: 0.5rem 0;
+}
+
+.info-bar {
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  color: #fff;
+  text-shadow: 1px 1px 2px #000;
+  font-weight: 500;
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center};

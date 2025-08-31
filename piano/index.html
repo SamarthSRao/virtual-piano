@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piano</title>
+  <link rel="icon" href="https://fav.farm/🎹" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/tone@14.7.58/build/Tone.js"></script>
+</head>
+<body class="bg-gray-900">
+
+  <div class="text-white text-center mt-12 mb-6 p-4 rounded-lg bg-black bg-opacity-40 max-w-2xl mx-auto shadow-xl">
+    <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">Virtual Piano</h1>
+    <p class="mt-2 text-xl font-medium sm:text-2xl">Use your keyboard to play a tune!</p>
+  </div>
+
+  <div class="piano">
+    <!-- C D E F G A B C' -->
+    <div data-key="65" data-note="C4" class="key">
+      <span class="key-note">C</span>
+    </div>
+    <div data-key="87" data-note="C#4" class="key black">
+      <span class="key-note">W</span>
+    </div>
+    <div data-key="83" data-note="D4" class="key">
+      <span class="key-note">D</span>
+    </div>
+    <div data-key="69" data-note="D#4" class="key black">
+      <span class="key-note">E</span>
+    </div>
+    <div data-key="68" data-note="E4" class="key">
+      <span class="key-note">E</span>
+    </div>
+    <div data-key="70" data-note="F4" class="key">
+      <span class="key-note">F</span>
+    </div>
+    <div data-key="84" data-note="F#4" class="key black">
+      <span class="key-note">T</span>
+    </div>
+    <div data-key="71" data-note="G4" class="key">
+      <span class="key-note">G</span>
+    </div>
+    <div data-key="89" data-note="G#4" class="key black">
+      <span class="key-note">Y</span>
+    </div>
+    <div data-key="72" data-note="A4" class="key">
+      <span class="key-note">A</span>
+    </div>
+    <div data-key="85" data-note="A#4" class="key black">
+      <span class="key-note">U</span>
+    </div>
+    <div data-key="74" data-note="B4" class="key">
+      <span class="key-note">B</span>
+    </div>
+    <div data-key="75" data-note="C5" class="key">
+      <span class="key-note">C'</span>
+    </div>
+  </div>
+
+  <div class="info-bar mt-8">
+    <span>Press any key on the keyboard to play a note!</span>
+  </div>
+
+  <script>
+    window.onload = function() {
+      const synth = new Tone.Synth().toDestination();
+      const keys = document.querySelectorAll('.key');
+
+      // Map keyboard codes to piano keys
+      const keyMap = {};
+      keys.forEach(key => {
+        keyMap[key.dataset.key] = key;
+      });
+
+      function getNote(keyElement) {
+        return keyElement.dataset.note;
+      }
+
+      function playNote(e) {
+        // Prevent repeat firing if key is held down
+        if (e.repeat) return;
+
+        // Use e.keyCode for compatibility, fallback to e.which
+        const keyCode = e.keyCode || e.which;
+        const key = keyMap[keyCode];
+        if (!key) return;
+
+        const note = getNote(key);
+        synth.triggerAttackRelease(note, "8n");
+
+        if (key.classList.contains('black')) {
+          key.classList.add('playing-black');
+        } else {
+          key.classList.add('playing-white');
+        }
+      }
+
+      function removeTransition(e) {
+        if (e.propertyName !== 'transform') return;
+        this.classList.remove('playing-white');
+        this.classList.remove('playing-black');
+      }
+
+      window.addEventListener('keydown', playNote);
+
+      keys.forEach(key => {
+        key.addEventListener('click', (e) => {
+          const note = getNote(e.currentTarget);
+          synth.triggerAttackRelease(note, "8n");
+          if (e.currentTarget.classList.contains('black')) {
+            e.currentTarget.classList.add('playing-black');
+          } else {
+            e.currentTarget.classList.add('playing-white');
+          }
+        });
+        key.addEventListener('transitionend', removeTransition);
+      });
+    };
+  </script>
+</body>
+</html>
